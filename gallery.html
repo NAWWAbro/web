@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — JCAyaan (Pvt) Limited</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+.gallery-grid{columns:4;gap:14px;padding:0}
+.gallery-item{break-inside:avoid;margin-bottom:14px;border-radius:10px;overflow:hidden;position:relative;cursor:pointer}
+.gallery-item img{width:100%;display:block;transition:transform .4s ease}
+.gallery-item:hover img{transform:scale(1.04)}
+.gallery-overlay{position:absolute;inset:0;background:rgba(27,67,50,.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:all .28s ease}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay i{color:white;font-size:28px}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:3000;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:85vw;max-height:85vh;border-radius:10px;box-shadow:0 8px 40px rgba(0,0,0,.4)}
+.lightbox-close{position:absolute;top:20px;right:24px;color:white;font-size:28px;cursor:pointer;background:none;border:none}
+@media(max-width:768px){.gallery-grid{columns:2}}
+@media(max-width:480px){.gallery-grid{columns:1}}
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <div class="top-banner-inner">
+    <div class="banner-items">
+      <div class="banner-item"><i class="fas fa-shield-halved"></i> Premium Quality Curtains</div>
+      <div class="banner-item"><i class="fas fa-truck"></i> Islandwide Delivery</div>
+      <div class="banner-item"><i class="fas fa-money-bill-wave"></i> Cash on Delivery Available</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="follow-text">Follow Us:</span>
+      <div class="social-links">
+        <a href="https://web.facebook.com/profile.php?id=61586693186094" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://web.facebook.com/profile.php?id=61556595104092" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="JCAyaan" onerror="this.outerHTML='<span class=nav-logo-fallback>JCAyaan</span>'">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="shop.html">Shop <i class="fas fa-chevron-down" style="font-size:10px"></i></a>
+        <div class="dropdown-menu">
+          <a href="shop.html?cat=ready-made">Ready Made</a>
+          <a href="shop.html?cat=eyelet">Eyelet Curtains</a>
+          <a href="shop.html?cat=pleated">Pleated Curtains</a>
+          <a href="shop.html?cat=linen">Linen Curtains</a>
+          <a href="shop.html?cat=sheer">Sheer Curtains</a>
+          <a href="shop.html?cat=blackout">Blackout Curtains</a>
+          <a href="shop.html?cat=valance">Valance Curtains</a>
+          <a href="shop.html">All Curtains</a>
+        </div>
+      </li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <a href="https://wa.me/94740112230" target="_blank" rel="noopener" class="nav-wa-btn">
+      <i class="fab fa-whatsapp"></i> +94 74 011 2230
+    </a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size:10px"></i> Gallery</div>
+    <h1>Our Gallery</h1>
+    <p>Browse our portfolio of beautiful curtain installations across Sri Lanka</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Populated from products -->
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Want to see more? Follow our Facebook pages for daily updates!</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="https://web.facebook.com/profile.php?id=61586693186094" target="_blank" rel="noopener"
+           style="display:inline-flex;align-items:center;gap:8px;background:#1877f2;color:white;padding:11px 20px;border-radius:8px;font-size:13.5px;font-weight:500">
+          <i class="fab fa-facebook-f"></i> ECurtains
+        </a>
+        <a href="https://web.facebook.com/profile.php?id=61556595104092" target="_blank" rel="noopener"
+           style="display:inline-flex;align-items:center;gap:8px;background:#1877f2;color:white;padding:11px 20px;border-radius:8px;font-size:13.5px;font-weight:500">
+          <i class="fab fa-facebook-f"></i> Curtains.LK
+        </a>
+        <a href="https://wa.me/94740112230" target="_blank" rel="noopener"
+           style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:white;padding:11px 20px;border-radius:8px;font-size:13.5px;font-weight:500">
+          <i class="fab fa-whatsapp"></i> WhatsApp Order
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="JCAyaan" onerror="this.style.display='none'">
+      <p>Premium quality curtains bringing elegance, comfort and privacy to your home.</p>
+      <div class="footer-social">
+        <a href="https://web.facebook.com/profile.php?id=61586693186094" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://web.facebook.com/profile.php?id=61556595104092" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop</a></li>
+        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="shop.html?cat=ready-made"><i class="fas fa-chevron-right"></i> Ready Made</a></li>
+        <li><a href="shop.html?cat=eyelet"><i class="fas fa-chevron-right"></i> Eyelet</a></li>
+        <li><a href="shop.html?cat=pleated"><i class="fas fa-chevron-right"></i> Pleated</a></li>
+        <li><a href="shop.html?cat=blackout"><i class="fas fa-chevron-right"></i> Blackout</a></li>
+        <li><a href="shop.html?cat=valance"><i class="fas fa-chevron-right"></i> Valance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> How to Order</a></li>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Delivery Info</a></li>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Return &amp; Refund</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp" style="color:#25D366"></i><span>+94 74 011 2230</span></div>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>jcakiribathgoda@gmail.com</span></div>
+      <div class="footer-contact-item"><i class="fas fa-location-dot"></i><span>128/1, Kelaniya, Sri Lanka</span></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding:18px 24px;text-align:center">
+    <p style="font-size:12px;color:rgba(255,255,255,.5)">&copy; 2024 JCAyaan (Pvt) Limited. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img src="" id="lightbox-img" alt="">
+</div>
+
+<a href="https://wa.me/94740112230" target="_blank" rel="noopener" class="wa-float"><i class="fab fa-whatsapp"></i></a>
+<div class="wa-float-tip">Chat on WhatsApp</div>
+
+<script src="js/products.js"></script>
+<script>
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeLightbox();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const products = getProducts().filter(p => p.image);
+  const fallback = 'https://placehold.co/400x500/2D6A4F/F5F0E8?text=JCAyaan';
+  const grid = document.getElementById('gallery-grid');
+  if (!products.length) {
+    grid.innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-muted)"><i class="fas fa-images" style="font-size:48px;display:block;margin-bottom:16px;color:var(--border)"></i>No gallery images yet. Add products to see them here.</div>';
+    return;
+  }
+  grid.innerHTML = products.map(p => `
+    <div class="gallery-item" onclick="openLightbox('${p.image||fallback}')">
+      <img src="${p.image||fallback}" alt="${p.name}" loading="lazy" onerror="this.src='${fallback}'">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+  `).join('');
+});
+</script>
+</body>
+</html>

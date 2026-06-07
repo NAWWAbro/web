@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — JCAyaan</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body style="background:#f0f2f5">
+
+<!-- ADMIN LAYOUT -->
+<div class="admin-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <img src="../images/logo.png" alt="JCAyaan" onerror="this.style.display='none'">
+      <span>JCAyaan Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active">
+        <i class="fas fa-gauge"></i> Dashboard
+      </a>
+      <a href="dashboard.html" class="sidebar-link">
+        <i class="fas fa-box"></i> Products
+      </a>
+      <div class="sidebar-divider"></div>
+      <a href="../index.html" target="_blank" class="sidebar-link">
+        <i class="fas fa-globe"></i> View Website
+      </a>
+      <a href="../shop.html" target="_blank" class="sidebar-link">
+        <i class="fas fa-store"></i> View Shop
+      </a>
+      <div class="sidebar-divider"></div>
+      <a href="https://wa.me/94740112230" target="_blank" rel="noopener" class="sidebar-link">
+        <i class="fab fa-whatsapp" style="color:#25D366"></i> WhatsApp
+      </a>
+      <div class="sidebar-divider"></div>
+      <button class="sidebar-logout" onclick="doLogout()">
+        <i class="fas fa-right-from-bracket"></i> Sign Out
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-content">
+
+    <!-- TOP BAR -->
+    <div class="admin-topbar">
+      <h2>📦 Product Management</h2>
+      <div class="admin-user-info">
+        <div class="admin-avatar">JC</div>
+        <span>Admin</span>
+        <span style="color:var(--text-muted);font-size:12px" id="current-time"></span>
+      </div>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-icon green"><i class="fas fa-box"></i></div>
+        <div class="dash-stat-info"><strong id="stat-total">0</strong><span>Total Products</span></div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-icon gold"><i class="fas fa-star"></i></div>
+        <div class="dash-stat-info"><strong id="stat-featured">0</strong><span>Featured</span></div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-icon blue"><i class="fas fa-check-circle"></i></div>
+        <div class="dash-stat-info"><strong id="stat-instock">0</strong><span>In Stock</span></div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-icon red"><i class="fas fa-tags"></i></div>
+        <div class="dash-stat-info"><strong id="stat-cats">0</strong><span>Categories</span></div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS PANEL -->
+    <div class="panel">
+      <div class="panel-hd">
+        <h3><i class="fas fa-box" style="margin-right:8px;color:var(--dark-green)"></i> All Products</h3>
+        <div style="display:flex;gap:10px">
+          <button class="btn-add" onclick="openAdd()">
+            <i class="fas fa-plus"></i> Add New Product
+          </button>
+          <button onclick="resetToDefaults()"
+                  style="background:#fee2e2;color:#dc2626;border:none;padding:10px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit"
+                  title="Reset all products to demo defaults">
+            <i class="fas fa-rotate-left"></i> Reset Defaults
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="🔍  Search products by name or category…">
+        <select id="filter-cat">
+          <option value="all">All Categories</option>
+          <option value="ready-made">Ready Made</option>
+          <option value="eyelet">Eyelet</option>
+          <option value="pleated">Pleated</option>
+          <option value="linen">Linen</option>
+          <option value="sheer">Sheer</option>
+          <option value="blackout">Blackout</option>
+          <option value="valance">Valance</option>
+        </select>
+      </div>
+
+      <!-- Products Table -->
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="prod-tbody">
+            <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">
+              <i class="fas fa-spinner fa-spin" style="display:block;font-size:28px;margin-bottom:12px"></i>Loading…
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- QUICK TIPS -->
+    <div class="panel">
+      <div class="panel-hd"><h3><i class="fas fa-lightbulb" style="margin-right:8px;color:var(--accent-gold)"></i> Quick Help</h3></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div style="background:var(--light-cream);border-radius:8px;padding:16px">
+          <div style="font-weight:600;font-size:13px;margin-bottom:6px;color:var(--dark-green)">📸 Adding Product Images</div>
+          <p style="font-size:12.5px;color:var(--text-muted);line-height:1.65">
+            Upload your product photo to <strong>imgbb.com</strong> or <strong>Google Drive</strong> (set to public), copy the direct image URL and paste it in the Image URL field.
+          </p>
+        </div>
+        <div style="background:var(--light-cream);border-radius:8px;padding:16px">
+          <div style="font-weight:600;font-size:13px;margin-bottom:6px;color:var(--dark-green)">⭐ Featured Products</div>
+          <p style="font-size:12.5px;color:var(--text-muted);line-height:1.65">
+            Mark products as <strong>Featured</strong> to show them on the homepage. Click the ☆ Feature button on any product to toggle featured status.
+          </p>
+        </div>
+        <div style="background:var(--light-cream);border-radius:8px;padding:16px">
+          <div style="font-weight:600;font-size:13px;margin-bottom:6px;color:var(--dark-green)">📱 WhatsApp Orders</div>
+          <p style="font-size:12.5px;color:var(--text-muted);line-height:1.65">
+            Each product automatically has a WhatsApp order button that sends the product name and price to <strong>+94 74 011 2230</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:10px 0 20px;font-size:12px;color:#aaa">
+      JCAyaan (Pvt) Limited — Admin Panel &copy; 2024 | <a href="../index.html" style="color:var(--dark-green)">View Website</a>
+    </div>
+
+  </main>
+</div>
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="modal-overlay" id="prod-modal">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 id="modal-title">Add New Product</h3>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <form id="prod-form" onsubmit="e => e.preventDefault()">
+
+      <div class="form-group">
+        <label>Product Name *</label>
+        <input type="text" id="f-name" placeholder="e.g. Green Leaf Eyelet Curtain">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="f-cat">
+            <option value="">Select category</option>
+            <option value="ready-made">Ready Made</option>
+            <option value="eyelet">Eyelet</option>
+            <option value="pleated">Pleated</option>
+            <option value="linen">Linen</option>
+            <option value="sheer">Sheer</option>
+            <option value="blackout">Blackout</option>
+            <option value="valance">Valance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Price (Rs.) *</label>
+          <input type="number" id="f-price" placeholder="e.g. 4990" min="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Image URL</label>
+        <input type="url" id="f-image" placeholder="https://…  (paste direct image link)">
+        <img id="img-prev" class="img-prev" alt="Preview">
+        <small style="font-size:11.5px;color:var(--text-muted);margin-top:5px;display:block">
+          💡 Upload photo to imgbb.com → copy link → paste here
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="f-desc" placeholder="Describe the curtain fabric, style, features…"></textarea>
+      </div>
+
+      <div style="display:flex;gap:24px;margin-top:4px">
+        <label class="cb-group">
+          <input type="checkbox" id="f-featured"> Mark as Featured (shows on homepage)
+        </label>
+        <label class="cb-group">
+          <input type="checkbox" id="f-instock" checked> In Stock
+        </label>
+      </div>
+
+    </form>
+    <div class="modal-ft">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveProduct()">
+        <i class="fas fa-save" style="margin-right:6px"></i> Save Product
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/products.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+  // Guard and init
+  guardAdmin();
+  initDashboard();
+
+  // Live clock
+  function tick() {
+    const now = new Date();
+    document.getElementById('current-time').textContent =
+      now.toLocaleTimeString('en-LK', { hour:'2-digit', minute:'2-digit' });
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

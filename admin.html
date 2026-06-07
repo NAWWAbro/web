@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — JCAyaan</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="admin-login-bg">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="images/logo.png" alt="JCAyaan" onerror="this.style.display='none'">
+      <h2>Admin Portal</h2>
+      <p>JCAyaan (Pvt) Limited — Staff Access</p>
+    </div>
+    <div class="login-form" id="login-form">
+      <div class="form-group">
+        <label><i class="fas fa-user" style="margin-right:6px;color:var(--dark-green)"></i> Username</label>
+        <input type="text" id="l-user" placeholder="Enter username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock" style="margin-right:6px;color:var(--dark-green)"></i> Password</label>
+        <div style="position:relative">
+          <input type="password" id="l-pass" placeholder="Enter password" autocomplete="current-password" style="padding-right:44px">
+          <button onclick="togglePwd()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:15px" id="pwd-eye">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      <div class="login-error" id="login-err"></div>
+      <button class="btn-login" id="btn-login" style="margin-top:8px">
+        <i class="fas fa-right-to-bracket" style="margin-right:8px"></i> Sign In
+      </button>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:24px">
+      <a href="index.html" style="color:var(--dark-green)"><i class="fas fa-arrow-left"></i> Back to Website</a>
+    </p>
+  </div>
+</div>
+<script src="js/products.js"></script>
+<script src="js/admin.js"></script>
+<script>
+function togglePwd() {
+  const inp = document.getElementById('l-pass');
+  const ico = document.getElementById('pwd-eye').querySelector('i');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    ico.className = 'fas fa-eye-slash';
+  } else {
+    inp.type = 'password';
+    ico.className = 'fas fa-eye';
+  }
+}
+
+document.getElementById('l-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') tryLogin();
+});
+document.getElementById('btn-login').addEventListener('click', tryLogin);
+
+function tryLogin() {
+  const u   = document.getElementById('l-user').value.trim();
+  const p   = document.getElementById('l-pass').value;
+  const err = document.getElementById('login-err');
+  if (!u || !p) { err.style.display='block'; err.textContent='Please enter username and password.'; return; }
+  if (doLogin(u, p)) {
+    window.location.href = 'admin/dashboard.html';
+  } else {
+    err.style.display = 'block';
+    err.textContent = '⚠ Incorrect username or password. Please try again.';
+    document.getElementById('l-pass').value = '';
+    document.getElementById('l-pass').focus();
+  }
+}
+
+// Already logged in?
+if (isLoggedIn()) window.location.href = 'admin/dashboard.html';
+</script>
+</body>
+</html>

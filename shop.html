@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Curtains — JCAyaan (Pvt) Limited</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  <div class="top-banner-inner">
+    <div class="banner-items">
+      <div class="banner-item"><i class="fas fa-shield-halved"></i> Premium Quality Curtains</div>
+      <div class="banner-item"><i class="fas fa-truck"></i> Islandwide Delivery</div>
+      <div class="banner-item"><i class="fas fa-money-bill-wave"></i> Cash on Delivery Available</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="follow-text">Follow Us:</span>
+      <div class="social-links">
+        <a href="https://web.facebook.com/profile.php?id=61586693186094" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://web.facebook.com/profile.php?id=61556595104092" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="JCAyaan" onerror="this.outerHTML='<span class=nav-logo-fallback>JCAyaan</span>'">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="shop.html" class="active">Shop <i class="fas fa-chevron-down" style="font-size:10px"></i></a>
+        <div class="dropdown-menu">
+          <a href="shop.html?cat=ready-made">Ready Made</a>
+          <a href="shop.html?cat=eyelet">Eyelet Curtains</a>
+          <a href="shop.html?cat=pleated">Pleated Curtains</a>
+          <a href="shop.html?cat=linen">Linen Curtains</a>
+          <a href="shop.html?cat=sheer">Sheer Curtains</a>
+          <a href="shop.html?cat=blackout">Blackout Curtains</a>
+          <a href="shop.html?cat=valance">Valance Curtains</a>
+          <a href="shop.html">All Curtains</a>
+        </div>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <a href="https://wa.me/94740112230" target="_blank" rel="noopener" class="nav-wa-btn">
+      <i class="fab fa-whatsapp"></i> +94 74 011 2230
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size:10px"></i> <span id="bc-label">Shop</span></div>
+    <h1 id="page-heading">All Curtains</h1>
+    <p id="page-sub">Discover our full collection of premium curtains for every style and budget</p>
+  </div>
+</div>
+
+<!-- SHOP SECTION -->
+<section class="section">
+  <div class="section-inner">
+
+    <!-- Filter / Sort bar -->
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-tab active" data-cat="all">All</button>
+        <button class="filter-tab" data-cat="ready-made">Ready Made</button>
+        <button class="filter-tab" data-cat="eyelet">Eyelet</button>
+        <button class="filter-tab" data-cat="pleated">Pleated</button>
+        <button class="filter-tab" data-cat="linen">Linen</button>
+        <button class="filter-tab" data-cat="sheer">Sheer</button>
+        <button class="filter-tab" data-cat="blackout">Blackout</button>
+        <button class="filter-tab" data-cat="valance">Valance</button>
+      </div>
+      <select class="sort-select" id="sort-select">
+        <option value="default">Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A–Z</option>
+      </select>
+    </div>
+
+    <div class="prod-count" id="prod-count">Loading…</div>
+    <div class="shop-grid" id="shop-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted)">
+        <i class="fas fa-spinner fa-spin" style="font-size:32px;display:block;margin-bottom:12px"></i>
+        Loading products…
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="JCAyaan" onerror="this.style.display='none'">
+      <p>Premium quality curtains bringing elegance, comfort and privacy to your home.</p>
+      <div class="footer-social">
+        <a href="https://web.facebook.com/profile.php?id=61586693186094" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://web.facebook.com/profile.php?id=61556595104092" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop</a></li>
+        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="shop.html?cat=ready-made"><i class="fas fa-chevron-right"></i> Ready Made</a></li>
+        <li><a href="shop.html?cat=eyelet"><i class="fas fa-chevron-right"></i> Eyelet</a></li>
+        <li><a href="shop.html?cat=pleated"><i class="fas fa-chevron-right"></i> Pleated</a></li>
+        <li><a href="shop.html?cat=linen"><i class="fas fa-chevron-right"></i> Linen</a></li>
+        <li><a href="shop.html?cat=sheer"><i class="fas fa-chevron-right"></i> Sheer</a></li>
+        <li><a href="shop.html?cat=blackout"><i class="fas fa-chevron-right"></i> Blackout</a></li>
+        <li><a href="shop.html?cat=valance"><i class="fas fa-chevron-right"></i> Valance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> How to Order</a></li>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Delivery Info</a></li>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Return &amp; Refund</a></li>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp" style="color:#25D366"></i><span>+94 74 011 2230</span></div>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>jcakiribathgoda@gmail.com</span></div>
+      <div class="footer-contact-item"><i class="fas fa-location-dot"></i><span>128/1, Kelaniya, Sri Lanka</span></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding:18px 24px;text-align:center">
+    <p style="font-size:12px;color:rgba(255,255,255,.5)">&copy; 2024 JCAyaan (Pvt) Limited. All rights reserved.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/94740112230" target="_blank" rel="noopener" class="wa-float"><i class="fab fa-whatsapp"></i></a>
+<div class="wa-float-tip">Chat on WhatsApp</div>
+
+<script src="js/products.js"></script>
+<script>
+let currentCat = 'all';
+
+function renderShop() {
+  let products = getByCategory(currentCat);
+  const sort = document.getElementById('sort-select').value;
+
+  if (sort === 'price-asc')  products = [...products].sort((a,b) => a.price - b.price);
+  if (sort === 'price-desc') products = [...products].sort((a,b) => b.price - a.price);
+  if (sort === 'name-asc')   products = [...products].sort((a,b) => a.name.localeCompare(b.name));
+
+  const grid = document.getElementById('shop-grid');
+  const count = document.getElementById('prod-count');
+
+  count.textContent = `${products.length} product${products.length !== 1 ? 's' : ''} found`;
+
+  if (!products.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:64px;color:var(--text-muted)">
+      <i class="fas fa-search" style="font-size:40px;display:block;margin-bottom:14px;color:var(--border)"></i>
+      <h3 style="margin-bottom:8px;color:var(--text-dark)">No curtains found</h3>
+      <p>Try a different category</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = products.map(p => productCard(p, { showCat: currentCat === 'all' })).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Read URL param
+  const params = new URLSearchParams(location.search);
+  const catParam = params.get('cat') || 'all';
+  currentCat = catParam;
+
+  // Set active tab
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.cat === catParam);
+  });
+
+  // Update heading
+  if (catParam !== 'all') {
+    const label = getCatLabel(catParam);
+    document.getElementById('page-heading').textContent = label + ' Curtains';
+    document.getElementById('page-sub').textContent = `Explore our ${label} curtain collection`;
+    document.getElementById('bc-label').textContent = label;
+  }
+
+  renderShop();
+
+  // Filter tab clicks
+  document.getElementById('filter-tabs').addEventListener('click', e => {
+    const tab = e.target.closest('.filter-tab');
+    if (!tab) return;
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentCat = tab.dataset.cat;
+    renderShop();
+  });
+
+  // Sort change
+  document.getElementById('sort-select').addEventListener('change', renderShop);
+});
+</script>
+</body>
+</html>
