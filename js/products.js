@@ -1,7 +1,7 @@
 /* =============================================
    JCAyaan (Pvt) Limited — Product Data Layer
    ============================================= */
-
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx8yIf0ymdlSpQQI3M9l4NIsZmDkLcH01uJTuclwC7iymBhN50ey3MBZKb76Y5RY0SQ/exec';
 const WA_NUMBER = '94740112230'; // WhatsApp: +94 74 011 2230
 const PRODUCTS_KEY = 'jcayaan_products';
 const AUTH_KEY = 'jcayaan_auth';
